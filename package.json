@@ -1,0 +1,28 @@
+{
+  "name": "selenium-grid-demo",
+  "version": "1.0.0",
+  "description": "Selenium Grid con Docker para Chrome y Firefox",
+  "scripts": {
+    "test": "npx mocha tests/**/*.js --timeout 50000",
+    "test:chrome": "npx mocha tests/**/*.js --grep \"chrome\" --timeout 50000",
+    "test:parallel": "npx mocha tests/**/*.js --parallel --timeout 50000",
+    "test:allure": "npx mocha tests/**/*.js --reporter allure-mocha --timeout 50000",
+    "test:allure:chrome": "npx mocha tests/**/*.js --grep \"chrome\" --reporter allure-mocha --timeout 50000",
+    "allure:generate": "allure generate allure-results --clean",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results",
+    "test:with-allure": "npm run test:allure && npm run allure:generate && npm run allure:open",
+    "start:grid": "docker-compose up -d",
+    "stop:grid": "docker-compose down",
+    "test:with-grid": "node run-tests.js"
+  },
+  "dependencies": {
+    "chai": "^4.3.10",
+    "mocha": "^10.2.0",
+    "selenium-webdriver": "^4.15.0"
+  },
+  "devDependencies": {
+    "allure-commandline": "^2.24.0",
+    "allure-mocha": "^2.15.1"
+  }
+}
